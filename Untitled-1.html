@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>个人简历 - yv</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+--primary: #2c3e50;
+--secondary: #3498db;
+--accent: #e74c3c;
+--light: #f8f9fa;
+--dark: #343a40;
+--gray: #6c757d;
+--shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+--transition: all 0.3s ease;
+--online: #2ecc71;
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+}
+body {
+    background: linear-gradient(135deg, #7de2ff 0%, #40e6a0 100%);
+    color: var(--dark);
+    line-height: 1.6;
+    padding: 20px;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.container {
+    max-width: 1200px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 30px;
+}
+.card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    padding: 30px;
+    margin-bottom: 30px;
+    transition: var(--transition);
+}
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+header {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    color: white;
+    border-radius: 12px;
+    padding: 40px;
+    box-shadow: var(--shadow);
+    margin-bottom: 30px;
+    position: relative;
+}
+.profile-section {
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+.profile-img-container {
+    position: relative;
+    margin-right: 30px;
+    width: 180px;
+    height: 180px;
+    flex-shrink: 0;
+}
+.avatar-wrapper {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 5px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+    background-color: #f0f0f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+    transition: var(--transition);
+}
+.avatar-wrapper:hover {
+    border-color: rgba(255, 255, 255, 0.6);
+    transform: scale(1.03);
+}
+.profile-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+}
+.default-avatar {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #888;
+    font-size: 14px;
+    text-align: center;
+    padding: 10px;
+}
+.default-avatar i {
+    font-size: 48px;
+    margin-bottom: 10px;
+    color: var(--secondary);
+}
+/* 修改在线状态指示器 */
+.online-status {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    width: 22px;
+    height: 22px;
+    background: var(--online);
+    border: 3px solid white;
+    border-radius: 50%;
+    z-index: 10;
+    box-shadow: 0 0 8px rgba(46, 204, 113, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+    overflow: visible; /* 允许内容溢出 */
+}
+/* 默认显示完整状态信息 */
+.online-status::after {
+    content: "当前在线";
+    position: absolute;
+    top: -35px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 6px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0; /* 默认显示 */
+    transition: opacity 0.3s;
+    pointer-events: none;
+}
+.online-status:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 12px rgba(46, 204, 113, 0.8);
+}
+/* 悬停时状态信息保持不变（已经是显示状态） */
+.online-status:hover::after {
+    opacity: 1;
+}
+.profile-info h1 {
+    font-size: 2.5rem;
+    margin-bottom: 5px;
+    font-weight: 700;
+}
+.title {
+    font-size: 1.3rem;
+    opacity: 0.9;
+    margin-bottom: 15px;
+    font-weight: 300;
+}
+.contact-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 20px;
+}
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 8px 15px;
+    border-radius: 30px;
+    transition: var(--transition);
+}
+.contact-item:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateX(5px);
+}
+.sidebar {
+    display: flex;
+    flex-direction: column;
+}
+.main-content {
+    display: flex;
+    flex-direction: column;
+}
+section {
+    margin-bottom: 30px;
+}
+h2 {
+    color: var(--primary);
+    border-bottom: 3px solid var(--secondary);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+h2 i {
+    color: var(--secondary);
+}
+h3 {
+    color: var(--primary);
+    margin-bottom: 5px;
+    font-size: 1.2rem;
+}
+.date {
+    color: var(--gray);
+    font-style: italic;
+    margin-bottom: 10px;
+    display: block;
+}
+ul {
+    padding-left: 20px;
+}
+li {
+    margin-bottom: 10px;
+    position: relative;
+}
+li:before {
+    content: "▸";
+    color: var(--secondary);
+    font-weight: bold;
+    position: absolute;
+    left: -15px;
+}
+.skill-item {
+    margin-bottom: 20px;
+}
+.skill-name {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+.skill-bar {
+    height: 10px;
+    background: #e9ecef;
+    border-radius: 5px;
+    overflow: hidden;
+}
+.skill-level {
+    height: 100%;
+    background: linear-gradient(90deg, var(--secondary), #5dade2);
+    border-radius: 5px;
+    transition: width 1.5s ease-in-out;
+    width: 0;
+}
+.language-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed #e9ecef;
+}
+.language-name {
+    font-weight: 600;
+}
+.language-level {
+    color: var(--gray);
+}
+.timeline {
+    position: relative;
+    padding-left: 30px;
+}
+.timeline:before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--secondary);
+    border-radius: 3px;
+}
+.timeline-item {
+    position: relative;
+    margin-bottom: 30px;
+}
+.timeline-item:last-child {
+    margin-bottom: 0;
+}
+.timeline-item:before {
+    content: '';
+    position: absolute;
+    left: -37px;
+    top: 5px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--secondary);
+    border: 3px solid white;
+    box-shadow: 0 0 0 3px var(--secondary);
+}
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+.tag {
+    background: #e9f7fe;
+    color: var(--secondary);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+.project-item {
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #f1f1f1;
+}
+.project-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+/* 修改上传按钮样式 */
+.upload-btn {
+    position: absolute;
+    bottom: -10px;
+    left: 10%;
+    transform: translateX(-50%);
+    background: var(--secondary);
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 25px;
+    font-size: 12px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    transition: var(--transition);
+    z-index: 16;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+    opacity: 0; /* 默认隐藏 */
+    visibility: hidden; /* 默认隐藏 */
+}
+/* 头像区域悬停时显示上传按钮 */
+.avatar-wrapper:hover + .upload-btn, .upload-btn:hover {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(-3px);
+}
+.upload-btn:hover {
+    background: #2980b9;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+}
+.upload-btn:active {
+    transform: translateX(-50%) translateY(0);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* 响应式设计 */
+@media (max-width: 992px) {
+.container {
+    grid-template-columns: 1fr;
+}
+header {
+    padding: 30px;
+}
+.profile-section {
+    flex-direction: column;
+    text-align: center;
+}
+.profile-img-container {
+    margin-right: 0;
+    margin-bottom: 20px;
+}
+.contact-info {
+    justify-content: center;
+}
+}
+
+@media (max-width: 576px) {
+body {
+    padding: 10px;
+}
+.card {
+    padding: 20px;
+}
+header {
+    padding: 20px;
+}
+.profile-img-container {
+    width: 140px;
+    height: 140px;
+}
+.default-avatar i {
+    font-size: 36px;
+}
+.contact-info {
+    flex-direction: column;
+    align-items: center;
+}
+.contact-item {
+    width: 100%;
+    justify-content: center;
+}
+.upload-btn {
+    padding: 8px 14px;
+    font-size: 12px;
+}
+}
+        
+        /* 动画效果 */
+        @keyframes fadeIn {
+from {
+opacity: 0;
+transform: translateY(20px);
+}
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+.card {
+    animation: fadeIn 0.6s ease-out forwards;
+}
+.card:nth-child(2) {
+    animation-delay: 0.1s;
+}
+.card:nth-child(3) {
+    animation-delay: 0.2s;
+}
+.card:nth-child(4) {
+    animation-delay: 0.3s;
+}
+.card:nth-child(5) {
+    animation-delay: 0.4s;
+}
+.card:nth-child(6) {
+    animation-delay: 0.5s;
+}
+.skill-level {
+    animation: fillBar 1.5s ease-in-out forwards;
+}
+@keyframes fillBar {
+from {
+width: 0;
+}
+}
+
+/* 打印样式 */
+@media print {
+body {
+    background: white;
+    padding: 0;
+}
+.container {
+    box-shadow: none;
+    max-width: 100%;
+}
+.card {
+    box-shadow: none;
+    break-inside: avoid;
+}
+.card:hover {
+    transform: none;
+}
+header {
+    box-shadow: none;
+}
+.upload-btn {
+    display: none;
+}
+.online-status {
+    display: none;
+}
+}
+/* 提示信息样式 */
+.toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: var(--primary);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 5px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transform: translateX(150%);
+    transition: transform 0.3s ease;
+}
+.toast.show {
+    transform: translateX(0);
+}
+.toast i {
+    font-size: 18px;
+}
+/* 加载动画 */
+.loading {
+    display: none;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 40px;
+    height: 40px;
+    border: 4px solid rgba(255, 255, 255, 0.3);
+    border-top: 4px solid white;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    z-index: 15;
+}
+@keyframes spin {
+0% {
+transform: translate(-50%, -50%) rotate(0deg);
+}
+100% {
+transform: translate(-50%, -50%) rotate(360deg);
+}
+}
+
+@media (max-width: 576px) {
+.online-status::after {
+    font-size: 10px;
+    padding: 4px 8px;
+    top: -30px;
+}
+}
+a {
+    text-decoration: none;
+}
+a:link {
+    color: white
+}
+a:hover {
+    color:aqua;
+    text-decoration: underline
+}
+	a:visited {
+color: white; /* 已访问链接的颜色 */
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="profile-section">
+      <div class="profile-img-container">
+        <div class="avatar-wrapper"> 
+          <!-- 头像图片，默认隐藏 --> 
+          <img src="bl.png" alt="个人照片" class="profile-img" id="avatar"> 
+          
+          <!-- 默认头像显示 -->
+          <div class="default-avatar" id="default-avatar"> <i class="fas fa-user"></i> <span>暂无照片</span> </div>
+          
+          <!-- 加载动画 -->
+          <div class="loading" id="loading"></div>
+        </div>
+        
+        <!-- 统一的上传按钮 -->
+        <button class="upload-btn" id="upload-btn"> <i class="fas fa-camera"></i> <span>上传头像</span> </button>
+        
+        <!-- 隐藏的文件输入 -->
+        <input type="file" id="avatar-upload" accept="image/*" style="display: none;">
+        <!-- 优化的在线状态指示器 -->
+        <div class="online-status" title="当前在线"></div>
+      </div>
+      <div class="profile-info">
+        <h1>-yv</h1>
+        <p class="title">**//**工程师</p>
+        <p>具有*年前**发经验，专注于构建高性能、用户友好的Web应用程序。熟练掌握现代前端技术栈，对用户体验有深刻理解。</p>
+        <div class="contact-info">
+          <div class="contact-item"> <i class="fas fa-envelope"></i> <span><a href="mailto:hejiayv0127@163.com">hejiayv0127@qq.com</a></span> </div>
+          <div class="contact-item"> <i class="fas fa-phone"></i> <span>178-8250-1568</span> </div>
+          <div class="contact-item"> <i class="fas fa-map-marker-alt"></i> <span>--市--区</span> </div>
+          <div class="contact-item"> <i class="fab fa-github"></i> <span><a href="https://github.com/hejiayv"target="_blank">github.com/hejiayv</a></span> </div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <aside class="sidebar">
+    <div class="card">
+      <section class="skills">
+        <h2><i class="fas fa-code"></i> 专业技能</h2>
+        <div class="skill-item">
+          <div class="skill-name"> <span>HTML/CSS</span> <span>90%</span> </div>
+          <div class="skill-bar">
+            <div class="skill-level" data-level="90"></div>
+          </div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name"> <span>JavaScript</span> <span>85%</span> </div>
+          <div class="skill-bar">
+            <div class="skill-level" data-level="85"></div>
+          </div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name"> <span>React</span> <span>80%</span> </div>
+          <div class="skill-bar">
+            <div class="skill-level" data-level="80"></div>
+          </div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name"> <span>Vue.js</span> <span>75%</span> </div>
+          <div class="skill-bar">
+            <div class="skill-level" data-level="75"></div>
+          </div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name"> <span>Node.js</span> <span>70%</span> </div>
+          <div class="skill-bar">
+            <div class="skill-level" data-level="70"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="card">
+      <section class="languages">
+        <h2><i class="fas fa-language"></i> 语言能力</h2>
+        <div class="language-item"> <span class="language-name">中文</span> <span class="language-level">母语</span> </div>
+        <div class="language-item"> <span class="language-name">--</span> <span class="language-level">流利</span> </div>
+        <div class="language-item"> <span class="language-name">--</span> <span class="language-level">日常交流</span> </div>
+      </section>
+    </div>
+    <div class="card">
+      <section class="certifications">
+        <h2><i class="fas fa-award"></i> 证书荣誉</h2>
+        <ul>
+          <li>前端开发工程师认证</li>
+          <li>全国大学生程序设计竞赛一等奖</li>
+          <li>公司年度优秀员工</li>
+          <li>开源项目贡献奖</li>
+        </ul>
+      </section>
+    </div>
+    <div class="card">
+      <section class="interests">
+        <h2><i class="fas fa-heart"></i> 兴趣爱好</h2>
+        <div class="tags"> <span class="tag">开源项目</span> <span class="tag">技术博客</span> <span class="tag">摄影</span> <span class="tag">旅行</span> <span class="tag">阅读</span> </div>
+      </section>
+    </div>
+  </aside>
+  <main class="main-content">
+    <div class="card">
+      <section class="about">
+        <h2><i class="fas fa-user"></i> 个人简介</h2>
+        <p>具有5年前端开发经验，专注于构建高性能、用户友好的Web应用程序。熟练掌握现代前端技术栈，对用户体验有深刻理解。热衷于学习新技术，具有良好的团队合作精神和问题解决能力。</p>
+        <p>在之前的工作中，主导过多个大型项目的前端架构设计，擅长性能优化和代码重构。积极关注前端领域的最新发展，并乐于在团队中分享知识。</p>
+      </section>
+    </div>
+    <div class="card">
+      <section class="experience">
+        <h2><i class="fas fa-briefcase"></i> 工作经历</h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <h3>高级前端开发工程师 - ABC科技有限公司</h3>
+            <span class="date">2020年6月 - 至今</span>
+            <ul>
+              <li>负责公司核心产品的前端架构设计和开发，提升应用性能30%</li>
+              <li>带领5人前端团队，完成多个大型项目，提前交付率提升20%</li>
+              <li>引入微前端架构，实现多个业务模块的独立开发和部署</li>
+              <li>建立前端代码规范和CI/CD流程，提高团队开发效率</li>
+            </ul>
+            <div class="tags"> <span class="tag">React</span> <span class="tag">TypeScript</span> <span class="tag">微前端</span> <span class="tag">Webpack</span> </div>
+          </div>
+          <div class="timeline-item">
+            <h3>前端开发工程师 - XYZ互联网公司</h3>
+            <span class="date">2018年3月 - 2020年5月</span>
+            <ul>
+              <li>参与公司电商平台的前端开发，支持日均百万级PV</li>
+              <li>使用Vue.js重构旧版管理系统，提升开发效率40%</li>
+              <li>与UI/UX设计师紧密合作，实现高质量用户界面</li>
+              <li>编写可复用组件库，减少重复代码60%</li>
+            </ul>
+            <div class="tags"> <span class="tag">Vue.js</span> <span class="tag">Element UI</span> <span class="tag">Webpack</span> <span class="tag">ES6</span> </div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="card">
+      <section class="education">
+        <h2><i class="fas fa-graduation-cap"></i> 教育背景</h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <h3>-----//***//-----</h3>
+            <span class="date">2015年9月 - 2018年6月</span>
+            <p>--大学 - GPA: 3.8/4.0</p>
+            <p>主修课程：Web开发技术、人机交互、数据结构与算法</p>
+          </div>
+          <div class="timeline-item">
+            <h3>-----//***//-----</h3>
+            <span class="date">20**年9月 - 20**年6月</span>
+            <p>--大学 - GPA: 3.6/4.0</p>
+            <p>主修课程：Java程序设计、数据库原理、计算机网络</p>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="card">
+      <section class="projects">
+        <h2><i class="fas fa-project-diagram"></i> 项目经验</h2>
+        <div class="project-item">
+          <h3>企业级管理系统 (2021)</h3>
+          <p>基于React和TypeScript开发的全功能企业管理平台，包含用户管理、数据分析和报表生成等模块。采用微前端架构，支持多个团队并行开发。</p>
+          <div class="tags"> <span class="tag">React</span> <span class="tag">TypeScript</span> <span class="tag">微前端</span> <span class="tag">Ant Design</span> </div>
+        </div>
+        <div class="project-item">
+          <h3>移动端电商应用 (2019)</h3>
+          <p>使用Vue.js和Vuex开发的响应式电商网站，支持多平台访问，优化了移动端用户体验。实现懒加载、虚拟滚动等性能优化技术。</p>
+          <div class="tags"> <span class="tag">Vue.js</span> <span class="tag">Vuex</span> <span class="tag">移动端优化</span> <span class="tag">PWA</span> </div>
+        </div>
+        <div class="project-item">
+          <h3>数据可视化平台 (2020)</h3>
+          <p>基于D3.js和ECharts开发的数据可视化平台，支持多种图表类型和数据源。实现实时数据更新和大屏展示功能。</p>
+          <div class="tags"> <span class="tag">D3.js</span> <span class="tag">ECharts</span> <span class="tag">数据可视化</span> <span class="tag">WebSocket</span> </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<!-- 提示信息 -->
+<div class="toast" id="toast"> <i class="fas fa-check-circle"></i> <span id="toast-message">头像上传成功！</span> </div>
+<script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 技能条动画控制
+            const skillsSection = document.querySelector('.skills');
+            const skillLevels = document.querySelectorAll('.skill-level');
+            
+            // 初始状态设置宽度为0
+            skillLevels.forEach(level => {
+                level.style.width = '0';
+            });
+            
+            // 创建Intersection Observer来检测技能区域是否进入视口
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        // 当技能区域进入视口时，设置实际宽度
+                        skillLevels.forEach(level => {
+                            const width = level.getAttribute('data-level');
+                            level.style.width = width + '%';
+                        });
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            observer.observe(skillsSection);
+            
+            // 头像上传功能
+            const avatarUpload = document.getElementById('avatar-upload');
+            const avatar = document.getElementById('avatar');
+            const defaultAvatar = document.getElementById('default-avatar');
+            const uploadBtn = document.getElementById('upload-btn');
+            const loading = document.getElementById('loading');
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+            
+            // 上传按钮点击事件
+            uploadBtn.addEventListener('click', function() {
+                avatarUpload.click();
+            });
+            
+            avatarUpload.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    // 验证文件类型
+                    if (!file.type.match('image.*')) {
+                        showToast('请选择图片文件！', 'error');
+                        return;
+                    }
+                    
+                    // 验证文件大小（限制为5MB）
+                    if (file.size > 5 * 1024 * 1024) {
+                        showToast('图片大小不能超过5MB！', 'error');
+                        return;
+                    }
+                    
+                    // 显示加载动画
+                    loading.style.display = 'block';
+                    
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        avatar.src = e.target.result;
+                        
+                        // 图片加载成功后显示图片，隐藏默认头像
+                        avatar.onload = function() {
+                            loading.style.display = 'none';
+                            avatar.style.display = 'block';
+                            defaultAvatar.style.display = 'none';
+                            showToast('头像上传成功！', 'success');
+                        };
+                        
+                        // 如果加载失败，保持默认头像显示
+                        avatar.onerror = function() {
+                            loading.style.display = 'none';
+                            avatar.style.display = 'none';
+                            defaultAvatar.style.display = 'flex';
+                            showToast('图片加载失败，请尝试其他图片', 'error');
+                        };
+                    };
+                    
+                    reader.onerror = function() {
+                        loading.style.display = 'none';
+                        showToast('文件读取失败，请重试', 'error');
+                    };
+                    
+                    reader.readAsDataURL(file);
+                }
+            });
+            
+            // 显示提示信息
+            function showToast(message, type) {
+                toastMessage.textContent = message;
+                
+                // 根据类型设置图标
+                const icon = toast.querySelector('i');
+                if (type === 'success') {
+                    icon.className = 'fas fa-check-circle';
+                    toast.style.background = '#27ae60';
+                } else {
+                    icon.className = 'fas fa-exclamation-circle';
+                    toast.style.background = '#e74c3c';
+                }
+                
+                toast.classList.add('show');
+                
+                // 3秒后隐藏
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 3000);
+            }
+            
+            // 打印按钮功能
+            const printButton = document.createElement('button');
+            printButton.innerHTML = '<i class="fas fa-print"></i> 打印简历';
+            printButton.style.cssText = `
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                background: var(--secondary);
+                color: white;
+                border: none;
+                padding: 12px 20px;
+                border-radius: 30px;
+                cursor: pointer;
+                box-shadow: var(--shadow);
+                z-index: 1000;
+                font-size: 1rem;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                transition: var(--transition);
+            `;
+            printButton.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-3px)';
+                this.style.boxShadow = '0 6px 12px rgba(0,0,0,0.15)';
+            });
+            printButton.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+                this.style.boxShadow = 'var(--shadow)';
+            });
+            printButton.addEventListener('click', function() {
+                window.print();
+            });
+            document.body.appendChild(printButton);
+        });
+    </script>
+</body>
+</html>
